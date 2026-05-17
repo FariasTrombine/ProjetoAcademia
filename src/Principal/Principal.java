@@ -4,6 +4,7 @@ import Model.Aluno;
 import Model.Endereco;
 import Model.Plano;
 import Service.IMCService;
+import Service.ValidaCPFService;
 import Service.ViaCEP;
 
 import java.util.ArrayList;
@@ -15,7 +16,7 @@ public class Principal {
     Scanner sc = new Scanner(System.in);
     ViaCEP viaCEP = new ViaCEP();
     ArrayList<Aluno> alunos = new ArrayList<>();
-
+    ValidaCPFService validaCPFService = new ValidaCPFService();
 
     while (true) {
 
@@ -46,6 +47,14 @@ public class Principal {
             double peso = sc.nextDouble();
             System.out.println("Digite o altura:");
             double altura = sc.nextDouble();
+
+            if(validaCPFService.isCPF(cpf)==true) {
+                System.out.printf("%s\n", validaCPFService.imprimeCPF(cpf));
+            }
+            else {
+                System.out.println("Erro, cpf invalido!");
+
+            }
 
             Endereco endereco = viaCEP.buscarEndereco(cep);
 
